@@ -11,10 +11,8 @@ object paquete {
 	method pagado(){
 		pago = true
 	}
-	method destinoNuevo(destinoo){
-		destino = destinoo
-	}
-	method destino(){
+	method destino(_destino){
+		destino = _destino
 		return destino
 	}
 	method puedeEntregar(mensajero){
@@ -25,7 +23,7 @@ object paquete {
 }
 
 object matrix{
-	var precio = 500
+	const precio = 500
 	method precio(){
 		return precio
 	}
@@ -35,7 +33,7 @@ object matrix{
 }
 
 object brooklyn{
-	var precio = 150
+	const precio = 150
 	method precio(){
 		return precio
 	}
@@ -72,22 +70,14 @@ object sara{
 	var peso = 0
 	var vehiculo = null
 	const puedeLlamar = false
+	method peso(_peso){
+		peso = _peso 
+	}
 	method peso(){
-		peso = peso + vehiculo.peso()
-		return peso
+		return peso + vehiculo.peso()
 	}
-	method pesoPropio(kg){
-		peso = kg
-	}
-	method viajaEnMoto(){
-		vehiculo = moto
-	}
-	method viajaEnCamion(){
-		vehiculo = camion
-	
-	}
-	method vehiculo(){
-		return vehiculo
+	method vehiculo(_vehiculo){
+		vehiculo = _vehiculo
 	}
 }
 
@@ -98,15 +88,62 @@ object moto{
 	}
 }
 object camion{
-	var peso = 0
-	method pesoConAcoplado(acoplados){
-		if (acoplados > 0) {
-			peso = peso + (acoplados * 500)
-		}else{
-			peso = 500
-		}
+	var peso = 500
+	var acoplados = 0
+	method acoplados(_acoplados){
+		acoplados = _acoplados
+		return acoplados
 	}
 	method peso(){
-		return peso
+		return peso + (acoplados * 500)
 	}
 }
+
+/*
+a)Cuales son los polimorfismos?
+b)definir Tipo de los objetos polimórficos
+c)mensajes de los tipos de los obejtos polimorficos
+d)quienes usan los mensajes polimórficos
+*/
+
+//a)destino, vehiculo, mensajero
+/*b)destino: number(precio), bool(dejaPasar(mensajero))
+	vehiculo: number(peso)
+	mensajero: bool(puedeLlamar), number(peso)
+*/  
+/*c)precio: devuelve el precio del destino
+	dejaPasar: devuelve si el mensajero puede pasar
+	peso: devuelve el peso del vehiculo
+	puedeLlamar: devuelve si el mensajero puede llamar
+	peso: devuelve el peso del mensajero
+*/
+/*d)destino lo usa paquete
+	vehiculo lo usa sara
+	destino lo usa mensajero(??)
+*/
+/*
+						paquete
+						 ____|
+						|		
+						|
+					 destino		vehiculo
+					 	|     		(moto, camion)
+			    (matrix, brooklyn)		|
+					    |				|
+						|		  ______|
+					mensajero     |
+				(jean, neo, 	sara)
+*/
+
+
+
+/*Mencionar un mensaje que sea una orden y otro que sea una consulta
+	
+	orden: pagado
+  	consulta: peso
+*/
+
+/*En tu solución, el mensajero es un atributo del paquete o no? Por qué? Pensar como sería la manera alternativa.
+	
+	En este caso, el mensajero no es un atributo del paquete, ya que el paquete no sabe quien es el mensajero en si, sino que lo recibe como parametro. La manera alternativa seria que paquete tuviera un atributo 'mensajero'. 
+*/
