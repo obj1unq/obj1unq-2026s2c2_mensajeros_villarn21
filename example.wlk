@@ -1,22 +1,20 @@
 /** First Wollok example */
 object paquete {
 	var pago = false
-	var destino = null
+	var destino = matrix
 	method precio(destinoo){
 		 return destinoo.precio()
 	}
 	method pago(){
 		return pago
 	}
-	method pagado(){
+	method pagarse(){
 		pago = true
 	}
 	method destino(_destino){
 		destino = _destino
-		return destino
 	}
-	method puedeEntregar(mensajero){
-		 self.pago() and destino.dejaPasar(mensajero)
+	method puedeEntregarse(mensajero){
 		 return self.pago() and destino.dejaPasar(mensajero)
 	}
 	
@@ -54,7 +52,6 @@ object jean{
 }
 
 object neo{
-	var peso = 0
 	var puedeLlamar = false
 	var credito = true
 	method puedeLlamar(){
@@ -64,11 +61,14 @@ object neo{
 	method sinCredito(){
 		credito = false
 	}
+	method peso(){
+		return 0
+	}
 }
 
 object sara{
 	var peso = 0
-	var vehiculo = null
+	var vehiculo = moto
 	const puedeLlamar = false
 	method peso(_peso){
 		peso = _peso 
@@ -78,6 +78,9 @@ object sara{
 	}
 	method vehiculo(_vehiculo){
 		vehiculo = _vehiculo
+	}
+	method puedeLlamar(){
+		return puedeLlamar
 	}
 }
 
@@ -92,7 +95,6 @@ object camion{
 	var acoplados = 0
 	method acoplados(_acoplados){
 		acoplados = _acoplados
-		return acoplados
 	}
 	method peso(){
 		return peso + (acoplados * 500)
